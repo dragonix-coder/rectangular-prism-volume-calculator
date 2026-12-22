@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Volume Balok</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Volume Balok</h2>
+        
+        <!-- Bagian Input -->
+        <div class="form-group">
+            <label for="panjang">Panjang (cm):</label>
+            <input type="number" id="panjang" placeholder="Masukkan nilai panjang" required>
+        </div>
+
+        <div class="form-group">
+            <label for="lebar">Lebar (cm):</label>
+            <input type="number" id="lebar" placeholder="Masukkan nilai lebar" required>
+        </div>
+
+        <div class="form-group">
+            <label for="tinggi">Tinggi (cm):</label>
+            <input type="number" id="tinggi" placeholder="Masukkan nilai tinggi" required>
+        </div>
+
+        <button onclick="hitungVolume()">Hitung Volume</button>
+
+        <!-- Bagian Output -->
+        <div class="output-box" id="hasilOutput" style="display: none;">
+            <p><strong>Detail Perhitungan:</strong></p>
+            <p>Panjang: <span id="outPanjang">0</span> cm</p>
+            <p>Lebar: <span id="outLebar">0</span> cm</p>
+            <p>Tinggi: <span id="outTinggi">0</span> cm</p>
+            <hr>
+            <p><strong>Volume: <span id="outVolume">0</span> cm<sup>3</sup></strong></p>
+        </div>
+    </div>
+    
+    <script>
+        function hitungVolume() {
+            // Mengambil nilai dari input
+            const panjang = parseFloat(document.getElementById("panjang").value);
+            const lebar = parseFloat(document.getElementById("lebar").value);
+            const tinggi = parseFloat(document.getElementById("tinggi").value);
+
+            // Validasi input agar tidak kosong atau negatif
+            if (isNaN(panjang) || isNaN(lebar) || isNaN(tinggi) || panjang <= 0 || lebar <= 0 || tinggi <= 0) {
+                alert("Harap masukkan angka yang valid (lebih dari 0) untuk panjang, lebar, dan tinggi!");
+                return;
+            }
+
+            // Menghitung volume
+            const volume = panjang * lebar * tinggi;
+
+            // Menampilkan kembali input dan hasil output ke layar
+            document.getElementById("outPanjang").innerText = panjang;
+            document.getElementById("outLebar").innerText = lebar;
+            document.getElementById("outTinggi").innerText = tinggi;
+            document.getElementById("outVolume").innerText = volume;
+
+            // Memunculkan kotak hasil
+            document.getElementById("hasilOutput").style.display = "block";
+        }
+    </script>
+</body>
+</html>

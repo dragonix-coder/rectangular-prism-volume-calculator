@@ -1,0 +1,68 @@
+body {
+font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+background-color: gray;;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+}
+
+.container {
+background: black;
+padding: 25px 30px;
+border-radius: 2px;
+width: 430px;
+}
+
+h2 {
+text-align: center;
+color: #7f03ac;
+margin-top: 0;
+}
+
+.form-group {
+margin-bottom: 15px;}
+label {
+display: block;
+margin-bottom: 2px;
+color: #7f03ac;
+font-weight: bold;
+}
+
+input[type="number"] {
+width: 100%;
+padding: 8px;
+box-sizing: border-box;
+border-radius: 2px;
+font-size: 16px;
+}
+
+button {
+width: 100%;
+padding: 10px;
+background-color: #7f03ac;
+color: black;
+border: none;
+border-radius: 20px;
+font-size: 16px;
+cursor: pointer;
+margin-top: 5px;
+}
+
+button:hover {
+background-color: rgb(196, 99, 237);
+}
+
+.output-box {
+margin-top: 20px;
+padding: 15px;
+background-color: #e9ecef;
+border-radius: 4px;
+display: none; /* Disembunyikan sebelum dihitung */
+}
+
+.output-box p {
+margin: 5px;
+color: #333;
+}
